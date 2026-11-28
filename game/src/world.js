@@ -40,15 +40,18 @@ export class World {
     }
     if (this.distance >= 1000) return 'escaped';
     // Knives: falling in the farmyard, sliding across the kitchen floor too.
+    // One knife roughly every 1.8 s (farmyard) / 1.1 s (kitchen): tense, not a wall.
     this.spawnTimer += dt;
-    const rate = this.stage.knifeRate;
-    if (this.spawnTimer > 0.55 && Math.random() < rate * 60 * dt * 10) {
+    const interval = this.stageIndex === 1 ? 1.1 : 1.8;
+    if (this.spawnTimer > interval) {
       this.spawnTimer = 0;
       const kind = this.stageIndex === 1 && Math.random() < 0.45 ? 'slide' : 'fall';
-      const x = kind === 'fall' ? 120 + Math.random() * (VIEW_W - 240) : VIEW_W + 20;
+      // Fairness: a falling knife never spawns right on top of the turkey.
+      let x = kind === 'fall' ? 120 + Math.random() * (VIEW_W - 240) : VIEW_W + 20;
+      if (kind === 'fall' && Math.abs(x - turkey.x) < 80) x = turkey.x + (x < turkey.x ? -110 : 110);
       this.knives.push(new Knife(x, kind));
     }
-    for (const k of this.knives) k.update();
+    for (const k of this.knives) k.update(dt);
     this.knives = this.knives.filter((k) => !k.offScreen());
     // Corn respawns so there is always a reason to keep moving.
     this.cornTimer += dt;

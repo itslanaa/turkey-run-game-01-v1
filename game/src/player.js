@@ -37,6 +37,9 @@ export class Turkey {
   }
   update(input, dt) {
     this.step += dt;
+    // Frame-rate independent: all motion scales by dt (60 = one frame at 60 fps),
+    // so the game runs at the same speed on 60 Hz and 120 Hz displays alike.
+    const f = dt * 60;
     if (this.invuln > 0) this.invuln -= dt;
     if (this.hidden) {
       this.hideTimer += dt;
@@ -45,11 +48,11 @@ export class Turkey {
     let move = 0;
     if (input.left) move -= 1;
     if (input.right) move += 1;
-    this.x += move * RUN_SPEED;
+    this.x += move * RUN_SPEED * f;
     if (move !== 0) this.facing = move;
     this.x = Math.max(30, Math.min(VIEW_W - 90, this.x));
-    this.vy += GRAVITY;
-    this.y += this.vy;
+    this.vy += GRAVITY * f;
+    this.y += this.vy * f;
     if (this.y >= GROUND_Y - this.h) {
       this.y = GROUND_Y - this.h;
       this.vy = 0;

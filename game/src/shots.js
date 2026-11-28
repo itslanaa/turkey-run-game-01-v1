@@ -17,10 +17,11 @@ export function applyShot(game, name) {
     t.score = 240;
     t.corn = 5;
     t.lives = 3;
-    t.x = 300;
+    t.x = 460;
+    t.invuln = 0;
     w.distance = 186;
     w.stageIndex = 0;
-    f.x = 120;
+    f.x = 80;
     f.state = 'chase';
     f.spotted = true;
     w.knives = [new Knife(520, 'fall'), new Knife(700, 'fall')];
@@ -34,14 +35,15 @@ export function applyShot(game, name) {
     t.score = 610;
     t.corn = 9;
     t.lives = 2;
-    t.x = 420;
+    t.x = 300;
+    t.invuln = 0;
     w.distance = 640;
     w.stageIndex = 1;
     f.baseSpeed = 2.7;
-    f.x = 210;
+    f.x = 120;
     f.state = 'chase';
     f.spotted = true;
-    w.knives = [new Knife(560, 'slide'), new Knife(760, 'fall')];
+    w.knives = [new Knife(700, 'slide'), new Knife(760, 'fall')];
     w.knives[0].y = 478;
     w.knives[1].y = 140;
     w.say('Stage 2 — Kitchen: the oven is hot!', 3);
@@ -54,6 +56,7 @@ export function applyShot(game, name) {
     t.corn = 12;
     t.lives = 2;
     w.distance = 1000;
+    f.x = -300; // farmer off-screen, so no clipped label shows on the end screen
     return;
   }
   game.screen = 'title';

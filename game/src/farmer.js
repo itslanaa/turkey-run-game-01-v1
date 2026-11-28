@@ -15,6 +15,8 @@ export class Farmer {
     this.speed = baseSpeed;
     this.state = 'patrol'; // patrol | chase | search | corner
     this.stateTimer = 0;
+    this.chaseTime = 0;
+    this.rest = 0; // seconds the farmer stands still, panting, after tiring
     this.searchX = 0;
     this.spotted = false;
     this.step = 0;
@@ -29,23 +31,42 @@ export class Farmer {
   update(turkey, dt, sound) {
     this.step += dt;
     this.stateTimer += dt;
+    const f = dt * 60; // frame-rate independent motion, like the turkey's
+    // Tired: the farmer stands still and pants, giving a real escape window.
+    if (this.rest > 0) {
+      this.rest -= dt;
+      this.speed = 0;
+      if (this.rest <= 0) this.state = 'patrol';
+      return;
+    }
     const wasSpotted = this.spotted;
     this.spotted = this.sees(turkey);
     if (this.spotted && !wasSpotted && this.state !== 'chase') {
       this.state = 'chase';
       this.stateTimer = 0;
+      this.chaseTime = 0;
       if (sound) sound.alarm();
     }
     if (this.state === 'patrol') {
       this.speed = this.baseSpeed;
-      this.x += this.speed;
+      this.x += this.speed * f;
       if (this.x > 240) this.x = -40; // loops back, still hunting
       if (this.spotted) this.state = 'chase';
     } else if (this.state === 'chase') {
       // Chases faster than a walk, but a jumping turkey can pull away.
+      // After 2.8 s of chasing he tires and gives up the chase: a fair
+      // narrow escape, so running to the wall is never a dead end.
+      this.chaseTime += dt;
       this.speed = this.baseSpeed + 1.7;
       const dx = turkey.x - this.x;
-      this.x += Math.sign(dx) * this.speed;
+      this.x += Math.sign(dx) * this.speed * f;
+      if (this.chaseTime > 2.8) {
+        this.state = 'search';
+        this.stateTimer = 0;
+        this.chaseTime = 0;
+        this.rest = 2.0;
+        this.searchX = this.x - 120;
+      }
       if (!this.spotted) {
         // Lost sight: search where the turkey was last seen.
         this.state = 'search';
@@ -59,7 +80,7 @@ export class Farmer {
     } else if (this.state === 'search') {
       this.speed = this.baseSpeed * 0.8;
       const dx = this.searchX - this.x;
-      this.x += Math.sign(dx) * this.speed;
+      this.x += Math.sign(dx) * this.speed * f;
       if (Math.abs(dx) < 12 || this.stateTimer > 4) {
         this.state = 'patrol';
         this.stateTimer = 0;
@@ -69,7 +90,7 @@ export class Farmer {
       // Corners the turkey: lunges, then pauses, giving a fair escape window.
       this.speed = this.baseSpeed + 2.6;
       const dx = turkey.x - this.x;
-      this.x += Math.sign(dx) * this.speed;
+      this.x += Math.sign(dx) * this.speed * f;
       if (this.stateTimer > 0.9) {
         this.state = 'chase';
         this.stateTimer = 0;
@@ -124,7 +145,9 @@ export class Farmer {
     ctx.restore();
     // State label: the judge must see the chase at a glance.
     const label =
-      this.state === 'chase'
+      this.rest > 0
+        ? 'FARMER: TIRED — RUN!'
+        : this.state === 'chase'
         ? 'FARMER: CHASING!'
         : this.state === 'corner'
           ? 'FARMER: CORNERING YOU!'

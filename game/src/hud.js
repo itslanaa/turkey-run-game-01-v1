@@ -52,14 +52,14 @@ export function drawHud(ctx, game) {
 export function drawTitle(ctx, game) {
   outlineText(ctx, 'GOBBLE DASH', VIEW_W / 2, 130, 64, '#ffd23e', 'center');
   outlineText(ctx, "Turkey's Great Escape", VIEW_W / 2, 182, 30, '#fff3d6', 'center');
-  text(ctx, JUDGE_LINE, VIEW_W / 2, 224, 17, '#fff3d6', 'center');
-  text(ctx, 'Thanksgiving dinner is coming. The farmer is after you.', VIEW_W / 2, 252, 17, '#ffd23e', 'center');
+  outlineText(ctx, JUDGE_LINE, VIEW_W / 2, 224, 17, '#fff3d6', 'center');
+  outlineText(ctx, 'Thanksgiving dinner is coming. The farmer is after you.', VIEW_W / 2, 252, 17, '#ffd23e', 'center');
   text(ctx, 'Run 1000 m from farmyard to kitchen and out the back door.', VIEW_W / 2, 278, 16, '#fff3d6', 'center');
   text(ctx, 'Grab corn for points. Hide in haystacks. Jump the carving knives.', VIEW_W / 2, 302, 16, '#fff3d6', 'center');
   text(ctx, 'Stay clear of the hot oven — and never let the farmer catch you.', VIEW_W / 2, 326, 16, '#fff3d6', 'center');
   drawButton(ctx, VIEW_W / 2 - 130, 360, 260, 56, '▶  START ESCAPE', game.mouseHot);
-  text(ctx, 'Click the button, or press ENTER / SPACE', VIEW_W / 2, 440, 15, 'rgba(255,243,214,0.85)', 'center');
-  text(ctx, 'Arrows / WASD to run  •  SPACE to jump  •  DOWN to hide  •  M to mute', VIEW_W / 2, 466, 15, 'rgba(255,243,214,0.85)', 'center');
+  text(ctx, 'Click the button, or press ENTER / SPACE', VIEW_W / 2, 548, 15, '#fff3d6', 'center');
+  text(ctx, 'Arrows / WASD to run  •  SPACE to jump  •  DOWN to hide  •  M to mute', VIEW_W / 2, 574, 15, '#fff3d6', 'center');
   game.startButton = { x: VIEW_W / 2 - 130, y: 360, w: 260, h: 56 };
 }
 

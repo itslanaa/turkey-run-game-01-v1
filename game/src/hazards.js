@@ -7,18 +7,19 @@ export class Knife {
     this.x = x;
     this.y = -40;
     this.kind = kind || 'fall'; // fall | slide
-    this.vy = kind === 'fall' ? 5 + Math.random() * 2 : 0;
+    this.vy = kind === 'fall' ? 3.4 + Math.random() * 1.4 : 0;
     this.vx = kind === 'slide' ? -(3 + Math.random() * 2) : 0;
     this.w = 14;
     this.h = 46;
     this.spin = 0;
   }
-  update() {
+  update(dt) {
+    const f = (dt || 0.016) * 60; // frame-rate independent fall and slide
     if (this.kind === 'fall') {
-      this.y += this.vy;
-      this.spin += 0.25;
+      this.y += this.vy * f;
+      this.spin += 0.25 * f;
     } else {
-      this.x += this.vx;
+      this.x += this.vx * f;
       this.y = GROUND_Y - 30;
     }
   }
