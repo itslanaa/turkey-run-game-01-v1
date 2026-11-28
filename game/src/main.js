@@ -153,8 +153,8 @@ export class Game {
         this.sound.caught();
       }
     }
-    // Score trickles in with distance.
-    t.score += dt * 2;
+    // Score trickles in with distance, a little faster than a walk.
+    t.score += dt * 2.5;
     if (t.score > 0) t.score = Math.round(t.score);
   }
   draw() {

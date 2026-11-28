@@ -1,6 +1,6 @@
 // Gobble Dash — the farmer: patrol, spot, chase, search and corner.
 // One job: the hunter AI that makes the escape tense.
-import { GROUND_Y } from './config.js';
+import { GROUND_Y, TIRE_SECONDS } from './config.js';
 
 export class Farmer {
   constructor() {
@@ -60,7 +60,7 @@ export class Farmer {
       this.speed = this.baseSpeed + 1.7;
       const dx = turkey.x - this.x;
       this.x += Math.sign(dx) * this.speed * f;
-      if (this.chaseTime > 2.8) {
+      if (this.chaseTime > TIRE_SECONDS) {
         this.state = 'search';
         this.stateTimer = 0;
         this.chaseTime = 0;

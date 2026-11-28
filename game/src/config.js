@@ -8,6 +8,7 @@ export const JUMP_V = -13.5;
 export const RUN_SPEED = 4.6;
 export const WIN_DISTANCE = 1000;
 export const START_LIVES = 3;
+export const TIRE_SECONDS = 2.8; // how long the farmer chases before he tires
 
 export const PALETTE = {
   skyFarm: '#f7c873',
